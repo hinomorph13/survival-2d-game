@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Survival & Craft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Верхняя панель HUD -->
+        <header id="hud">
+            <div class="hud-group">
+                <span class="hud-item">HP: <strong id="hp-val">100</strong>/100</span>
+                <span class="hud-item">Сытость: <strong id="hunger-val">100</strong>/100</span>
+                <span class="hud-item">Время: <strong id="time-val">День</strong> (<span id="clock-val">08:00</span>)</span>
+            </div>
+            <div class="hud-group inventory">
+                <span class="hud-item">🪵 Дерево: <strong id="wood-val">0</strong></span>
+                <span class="hud-item">🪨 Камень: <strong id="stone-val">0</strong></span>
+                <span class="hud-item">🍓 Ягоды: <strong id="berries-val">0</strong></span>
+                <span class="hud-item">🪓 Топор: <strong id="axe-val">Нет</strong></span>
+            </div>
+            <div class="hud-group actions">
+                <button id="eat-btn" class="btn">Съесть ягодку (E)</button>
+                <button id="craft-axe-btn" class="btn" title="3 дерева, 2 камня">Крафт: Топор [3д, 2к]</button>
+                <button id="craft-fire-btn" class="btn" title="5 дерева, 3 камня">Крафт: Костёр [5д, 3к]</button>
+                <button id="craft-wall-btn" class="btn" title="4 дерева">Крафт: Стена [4д]</button>
+            </div>
+        </header>
+
+        <!-- Игровой холст -->
+        <main id="canvas-wrapper">
+            <canvas id="gameCanvas" width="900" height="540"></canvas>
+            <div id="game-over-screen" class="hidden">
+                <h2>ПОГИБЛИ</h2>
+                <p id="death-reason">Вы не выжили в суровом мире.</p>
+                <button id="restart-btn" class="btn primary">Играть снова</button>
+            </div>
+        </main>
+
+        <!-- Подсказка по управлению -->
+        <footer id="controls-hint">
+            <span><strong>WASD / Стрелки</strong> — Движение</span>
+            <span><strong>ЛКМ вблизи объекта</strong> — Добыча ресурсов (Дерево, Камень, Куст)</span>
+            <span><strong>E</strong> — Съесть ягодку</span>
+            <span><strong>Костёр</strong> греет ночью • <strong>Стена</strong> защищает от врагов и преграждает путь</span>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

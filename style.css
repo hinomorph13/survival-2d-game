@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #121214;
+    color: #e1e1e6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1a1a1e;
+    border: 2px solid #29292e;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    padding: 12px;
+    width: 932px;
+}
+
+#hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: #202024;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.hud-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hud-item strong {
+    color: #00b37e;
+}
+
+.actions {
+    gap: 6px;
+}
+
+.btn {
+    background-color: #29292e;
+    color: #e1e1e6;
+    border: 1px solid #323238;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #323238;
+    border-color: #00b37e;
+}
+
+.btn:active {
+    background-color: #00b37e;
+    color: #fff;
+}
+
+.btn.primary {
+    background-color: #00b37e;
+    color: #fff;
+    border-color: #00875f;
+    font-size: 14px;
+    padding: 8px 16px;
+}
+
+.btn.primary:hover {
+    background-color: #00875f;
+}
+
+#canvas-wrapper {
+    position: relative;
+    width: 900px;
+    height: 540px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #09090a;
+}
+
+#gameCanvas {
+    display: block;
+    background-color: #283618;
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 18, 20, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 10;
+}
+
+#game-over-screen.hidden {
+    display: none;
+}
+
+#game-over-screen h2 {
+    color: #f75a68;
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+#game-over-screen p {
+    color: #c4c4cc;
+    font-size: 16px;
+}
+
+#controls-hint {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    font-size: 11px;
+    color: #8d8d99;
+}
