@@ -43,6 +43,22 @@ canvas.addEventListener('mousedown', (e) => {
 
 function drawIsometricChar(wx, wy) {
     const screen = worldToScreen(wx, wy);
+    // Body / Armor
+    ctx.fillStyle = '#2c2620';
+    ctx.fillRect(screen.x - 8, screen.y - 30, 16, 20);
+    // Legs
+    ctx.fillStyle = '#1a1612';
+    ctx.fillRect(screen.x - 8, screen.y - 10, 16, 12);
+    // Hood/Head
+    ctx.fillStyle = '#3d3228';
+    ctx.beginPath(); ctx.arc(screen.x, screen.y - 35, 10, 0, Math.PI*2); ctx.fill();
+    // Weapon (Axe placeholder)
+    ctx.fillStyle = '#a0a0a0';
+    ctx.fillRect(screen.x + 8, screen.y - 25, 10, 5);
+}
+
+function drawIsometricChar(wx, wy) {
+    const screen = worldToScreen(wx, wy);
     ctx.fillStyle = '#4a3828'; // Hood/Cloak
     ctx.fillRect(screen.x - 10, screen.y - 40, 20, 40);
     ctx.fillStyle = '#c8b79b'; // Face
@@ -54,6 +70,14 @@ function render() {
     const cam = worldToScreen(player.wx, player.wy);
     ctx.save();
     ctx.translate(canvas.width/2 - cam.x, canvas.height/4 - cam.y);
+
+    // Draw Ground
+    ctx.fillStyle = '#2c3b28';
+    ctx.fillRect(-1000, -1000, 2000, 2000); // Simplistic ground coverage
+    
+    // Draw Isometric Tiles
+    ctx.strokeStyle = '#34452f';
+    ctx.lineWidth = 1;
 
     // Draw Ground
     ctx.strokeStyle = '#222';
